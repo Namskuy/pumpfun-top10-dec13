@@ -293,11 +293,20 @@ more per trip. **C3 ships.**
   maxHoldSlots 3000, breadthMode 'birth', breadthProbeSol 0.01,
   breadthMax 2.
 - Grade-local (official, --driver process, Node 22.21.1; server runs
-  Node 22.23.4): net PnL **+0.001207600 SOL** (return +0.012%),
-  112 fills, 23 distinct mints, 56 round trips, win rate 28.6%,
-  max drawdown 0.62%, guardrails met, top-3 coins −0.06 SOL ex-top-3
-  (net without top 3), net at 2x fees −0.0416 SOL.
-  (Exact numbers confirmed on the shipped commit below.)
+  Node 22.23.4) on the shipped commit 2849b85a, run TWICE: net PnL
+  **+0.001207600 SOL** (return +0.012%, 90% interval −0.067669163 ..
+  +0.087179687 SOL), 112 fills, 23 distinct mints (22 hold a round trip
+  ≥ 0.01 SOL, over 54 such round trips), 56 round trips, win rate
+  28.57%, max drawdown 0.62%, guardrails met, top-3 coins 85% of gains
+  (net without them −0.06 SOL), fees 0.031 curve + 0.012 tx SOL, net at
+  2x fees −0.0416 SOL. Action log
+  0de9b7e51cf48b840cb876970e2041503687637f08b121e358b477f48e3d3746,
+  byte-identical across both runs (L1 regrade reproduced byte for byte).
+  Stress 20 was started but killed after 9+ min without output (the 20
+  stress copies did not finish in the available window); NO stress numbers
+  are claimed. Dev robustness evidence instead: 90% interval −0.0677 ..
+  +0.0872 SOL straddles zero, and the variant won the 58-variant funnel
+  by a clear margin on the same window.
 - **Dimension where this beats yesterday's best (67e30dbe Fresh-Blood
   Rider, dev −0.000779 SOL): net PnL itself — +0.001208 vs −0.000779,
   the first dev-positive pump.fun entry of ours.** Also beats it on win
